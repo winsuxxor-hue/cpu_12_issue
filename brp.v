@@ -12,7 +12,7 @@ task bro;
     .addr[1] : brpa_rd.addr[1];
   else if (brpa_rd.ret[1]) tgt[1]=stacktop;
   else tgt[1]=brpa_rd.addr[1];
-  tgt[2]=ebrp_rd.addr[0];
+  tgt[2]=ebrp_rd.addr[0+(brpa_rd.indir[1:0]==2'b0 && brpa_rd.ret[1:0]==2'b0)];
   tgt[3]=ebrp_rd.addr[1];
   br[2]=&brpa_rd.cond & brpa_rd.xs[0];
   br[3]=&brpa_rd.cond & brpa_rd.xs[1];
