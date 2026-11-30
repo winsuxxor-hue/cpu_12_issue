@@ -114,7 +114,7 @@ begin
   end else if (cls==3 || instr[35]) begin
     imm={rehhs[2],instr[35:23]};
     if (opc[0]]) begin
-      imm=imm[17:1]<<16+{17{imm[0]}};
+      imm=imm[17:1]<<17+{17{imm[0]}};
     end
     if (cls!=3) begin
       imm={16'h7fff,rehhs[2],instr[34:23]};
