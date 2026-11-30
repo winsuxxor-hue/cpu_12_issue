@@ -55,7 +55,7 @@ task alu;
                               |dataA_logcmov[31:0]);
                              
         1: resl=~opcode[0] ? dataA_ipx[loopstop[6:2]*4] :
-          dataA_ipx[phy[6:0]-dataB_logcmov[4:0]*4];
+          dataA_ipx[phy[6:0]-7'd1];
         2: resl=dataA_logcmov|dataB_logcmov;
         3: resl=dataA_logcmov&dataB_logcmov;
       endcase
