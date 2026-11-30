@@ -34,40 +34,49 @@ begin
   immff=0;
   imm=0;
   if (cls_lsu==1 && cls==1) begin
-    if (instr[34]) begin
-      case(instr[33:32])
+    if (instr[35]) begin
+      case(instr[34:33])
         0: begin
-          imm=instr[31:0];
+          imm=instr[32:0];
           if (syscall_thunk) imm={CORE[6],~CORE[6],5'h23,8'h0,8'hff,CORE[6:0],36'b0};
           rehhs[0]=15;
           ruse=8;
           opc=15;
         end
         1,2: begin
-          imm=IP+instr[31:0];
-          if (instr[32]) rehhs[0]=4;
-          ruse=8*instr[32];
+          imm=IP+instr[32:0]*4;
+          if (instr[33]) rehhs[0]=4;
+          ruse=8*instr[33];
         end
         3: begin
-          imm=IP+instr[31:6];
+          imm=IP+instr[32:6]*4;
           cond=instr[3:0];
           flg=instr[5:4];
           ruse=32;
         end
       endcase
     end else begin
-      case(instr[33:32])
+      case(instr[34:33])
         0: begin
           if (rehhs[2][0]) begin
             immff=1;
-            imm=instr[35:23]+IP*rehhs[2][1];
+            imm=instr[32:23]*4+IP*rehhs[2][1];
             alret=rehhs[2][3:2];
           end else begin
             immff=0;
-            imm=instr[35:23];
+            imm=instr[32:23];
             alret=rehhs[2][3:2];
             opc=2+rehhs[2][1];
           end
+        end
+        1: begin
+          imm=IP+instr[29:15]*4;
+          if (instr[32]) rehhs[0]=4;
+          ruse=8*instr[32];
+          opc=9;
+          popstk=instr[31];
+          swpstk=instr[30];
+          cond=15;
         end
       endcase
     end
@@ -105,7 +114,7 @@ begin
   end else if (cls==3) begin
     imm={rehhs[2],instr[35:23]};
     if (opc[0]]) begin
-      imm=imm[17:1]<<17+{17{imm[0]}};
+      imm=imm[17:1]<<16+{17{imm[0]}};
     end
     opc=opc|1;
     ruse=43+64*&opc[4:3];
