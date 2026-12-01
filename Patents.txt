@@ -1,0 +1,1 @@
+this verilog source hasn't been synthesised or compiled by the author
