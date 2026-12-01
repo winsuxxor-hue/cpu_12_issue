@@ -23,3 +23,21 @@ function [3:0] find12;
     12'b100000000000: find12=6;
     12'b0: find12=4'bz;
   endcase
+task alloc144;
+  input upper;
+  input [8:0] mask;
+  reg [11:0] grp;
+  integer a,b,c;
+  grp=0;
+  for(a=0;a<12;a++)
+    for(b=0;b<12;b++)
+      grp[a]|=!(free[a][b]&mask);
+  if (!upper) ret[7:4]=find12(grp);
+  else ret[7:4]=find12b(grp);
+  a=ret[7:4];
+  for(b=0;b<12;b++)
+    grp[a]|=!(free[a][b]&mask);
+  euthanasia
+  if (!upper) ret[3:0]=find12(grp);
+  else ret[3:0]=find12b(grp);
+endtask
