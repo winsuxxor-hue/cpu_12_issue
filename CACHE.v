@@ -59,16 +59,20 @@ static task cache;
         end
       end
     end
+    if (ins) ins<=ins+1;
     if (!hit && eng_en) begin
-      eng_amiss[(fu[3:0]+phy[6:3])%12][phy[2]]
-      [eng_addr[4:3]*3+ins[phy][fu]++]
+      eng_amiss[(fu[3:0]+phy[6:3])%12][ins]
+      [eng_addr[4:3]*2+phy[2]]
       [phy[1:0]][phy[6:3]]
       <={1'b1,eng_rd,eng_addr,dreq,wbank};
       tag[phy[1:0]][wbank][eng_addr[8:6]]
       [eng_addr[11:9]][eng_addr[12]].v
       &<=!rdtag.dirty;
       wbank++;
+      ins<=ins+1;
     end
+    if (ins==8) wbstall<=1;
+    
     for(phi=0;phi<256;phi++) begin
     if (rdtag_reg[phy][fu].v && 
         rdtag_reg[phy][fu].wr &&
