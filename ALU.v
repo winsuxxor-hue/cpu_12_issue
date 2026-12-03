@@ -78,7 +78,9 @@ task alu;
         else 
           resm=passimm[2] ? dataA_sgn/real'(1<<passimm[6:3])
           : passimm[4] ? passimm[3] ? dataA_ipx[loopstop] : passimm[5] ? dataA_ipx[phy[6:0]-passimm[12:6]] :
-        {pasimm[1] ?
+        {
+          /* pasimm[8:6]==(to zero,to nearest even,+1,-1,+.5,-.5) */
+          pasimm[1] ?
           dataA_real * dataB_real :
           passimm[3] ?
           dataA_real + dataB_real :
