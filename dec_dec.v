@@ -114,7 +114,7 @@ begin
   end else if (cls==3 || instr[35]) begin
     imm={rehhs[2],instr[35:23]};
     if (opc[0]]) begin
-      imm=imm[17:1]<<17+{17{imm[0]}};
+      imm=imm[17:1]<<16+{16{imm[0]}};
     end
     if (cls!=3) begin
       imm={16'h7fff,rehhs[2],instr[34:23]};
@@ -122,10 +122,12 @@ begin
     opc=opc|1;
     ruse=43+64*&opc[4:3];
   end 
-  rehhs[3]=flg;
+  rehhs[3]=flg[2:0];
+  rahhs={flg[3],3'b0};
+  if (flg[3]) rehhs[2][4:3]=0;
   for(a==0;a<4;a=a+1) begin
-    rax[a]={rttr[rehhs[a]};
-    ra[a]=rttr2[{rehhs[a]}];
+    rax[a]=rttr[{rahhs[a],rehhs[a]}];
+    //ra[a]=rttr2[{rehhs[a]}];
     for(f=0;f<12;f=f+1) if (rax[a]==
                           rtx[phy][f] &&
                             wrt[phy][f] &&
