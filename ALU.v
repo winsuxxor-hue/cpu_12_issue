@@ -15,7 +15,14 @@ task alu;
   input [4:0] opcode;
   input postinc;
   reg true2;
+  reg [65:0] els;
   shortreal [1:0] da,db;
+  case(flgC[5:4])
+    0: els={1'b1,65'd0};
+    1: els={1'b1,65'd1};
+    3: els={1'b0,-65'd1};
+    2: els=dataC;
+  endcase
   true2=true;
   {da[phy[0]]}=dataA_uns[31:0];
   {db[phy[0]]}=dataB_uns[31:0];
@@ -102,7 +109,7 @@ task alu;
   else if (opcode[4:1]==31 && pasimm[4] & ~passimm[2])
     res=resm;
   `endif
-  if (~true2) res=dataC;
+  if (~true2) res=els;
   resflg={bnd(dataA_logcmov,dataB_logcmov,
               res),res[65:63],|res[63:0],
           ^res[7:0]};
