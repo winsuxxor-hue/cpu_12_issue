@@ -123,10 +123,10 @@ begin
     ruse=43+64*&opc[4:3];
   end 
   rehhs[3]=flg[2:0];
-  rahhs={flg[3],cond[3],2'b0};
+  rahhs={flg[3],flg[3],2'b0};
   
   if (flg[3]) rehhs[3][4:3]=0;
-  if (cond[3]) rehhs[2][4:3]=0;
+  if (flg[3]) rehhs[2][4:3]=0;
   for(a==0;a<4;a=a+1) begin
     rax[a]=rttr[{rahhs[a],rehhs[a]}];
     //ra[a]=rttr2[{rehhs[a]}];
@@ -160,6 +160,6 @@ begin
     instr[34:32]==4 ? imm : {2'b0,imm[63:0]};
   if (en)
     eng_cond[f][alloc[7:4]][allo[3:0]]<=
-    cond[2:0];
+    cond[3:0];
 end
 endtask
