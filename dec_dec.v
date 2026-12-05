@@ -84,6 +84,12 @@ begin
             alret=rehhs[2][3:2];
             opc=8+rehhs[2][1];
           end
+        3: begin
+          imm={instr[31:0],32'hffffffff};
+          rehhs[0]=15;
+          ruse=8;
+          opc=15;
+        end
       endcase
     end
   end else if (cls==0) begin
