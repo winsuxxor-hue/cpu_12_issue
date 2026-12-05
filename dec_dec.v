@@ -85,7 +85,7 @@ begin
             opc=8+rehhs[2][1];
           end
         3: begin
-          imm={instr[31:0],32'hffffffff};
+          imm={instr[32:1],{32{instr[0]}}};
           rehhs[0]=15;
           ruse=8;
           opc=15;
