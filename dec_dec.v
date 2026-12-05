@@ -78,6 +78,12 @@ begin
           swpstk=instr[30];
           cond=15;
         end
+        2: begin
+            immff=0;
+            imm=instr[32:23];
+            alret=rehhs[2][3:2];
+            opc=8+rehhs[2][1];
+          end
       endcase
     end
   end else if (cls==0) begin
