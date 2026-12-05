@@ -86,7 +86,7 @@ begin
           end
         3: begin
           imm={instr[32:1],{32{instr[0]}}};
-          rehhs[0]=15;
+          rehhs[0]=14;
           ruse=8;
           opc=15;
         end
