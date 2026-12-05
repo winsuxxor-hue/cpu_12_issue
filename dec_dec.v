@@ -122,13 +122,9 @@ begin
     opc=opc|1;
     ruse=43+64*&opc[4:3];
   end 
-  rehhs[3]=flg[2:0];
-  rahhs={flg[3],flg[3],2'b0};
   
-  if (flg[3]) rehhs[3][4:3]=0;
-  if (flg[3]) rehhs[2][4:3]=0;
   for(a==0;a<4;a=a+1) begin
-    rax[a]=rttr[{rahhs[a],rehhs[a]}];
+    rax[a]=rttr[{rehhs[a]}];
     //ra[a]=rttr2[{rehhs[a]}];
     for(f=0;f<12;f=f+1) if (rax[a]==
                           rtx[phy][f] &&
