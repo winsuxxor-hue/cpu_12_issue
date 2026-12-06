@@ -114,9 +114,11 @@ task alu;
               res),res[65:63],|res[63:0],
           ^res[7:0]};
   if (~true2) resflg=flgC;
+  
   resm2<=resm;
   resm3<=resm2;
   resmul={1'b0,resm3[63],resm3[63:0]};
+  quench_stall|<=res!=res || resmul!=resmul;
   resaddr=postinc ? dataA_sub[42:0] : res[42:0];
 endtask
   
