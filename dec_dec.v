@@ -119,7 +119,7 @@ begin
     postinc=has_alu && ~vecmode;
     ruse=54;
     opmem={1'b1,has_alu,postinc,1'b1, opc};
-  end else if (cls==2) begin
+  end else if (cls==2 && !instr[35]) begin
     imm=instr[34:23];
     opc[0]=0;
     ruse=47+64*&opc[4:3];
@@ -130,6 +130,8 @@ begin
     end
     if (cls!=3) begin
       imm={16'h7fff,rehhs[2],instr[34:23]};
+      if (!instr[39:38])
+        imm={rehhs[2],instr[34:23],18'b0};
     end
     opc=opc|1;
     ruse=43+64*&opc[4:3];
