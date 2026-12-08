@@ -45,7 +45,7 @@ static task cache;
       eng_xc[phy][fu][eng_lsi]<={1'b1,
                                  expt};
       if (rdtag.pos==7) wbank=bank;
-      if ({fu,phy}==myrnd) begin
+      if ({fu,phy}==myrnd && eng_isptr && eng_en) begin
         for(b=0;b<12;b++) begin
           bx=tag[phy[1:0]][b]
             [eng_addr[8:6]][eng_addr[11:9]]
