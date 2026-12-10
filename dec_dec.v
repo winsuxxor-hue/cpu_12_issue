@@ -6,6 +6,7 @@ task dec_dec;
 input [42:0] instr;
 input en;
 input syscall_thunk;
+input [3:0] storecount;
 reg [1:0] cls;
 reg [3:0][4:0] rehhs;
 //reg flipped;
@@ -171,5 +172,8 @@ begin
   if (en)
     eng_cond[f][alloc[7:4]][allo[3:0]]<=
     cond[3:0];
+  if (en) ldiins+<=1;
+  if (en) stiins+<=(storecount+1)>>1;
+  if (hascloop && en) stiins<=ldiins+1;
 end
 endtask
