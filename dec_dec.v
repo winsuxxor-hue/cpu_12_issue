@@ -79,11 +79,17 @@ begin
           swpstk=instr[30];
           cond=15;
         end
-        2: begin
+        2: if (!rehhs[2][0]) begin
             immff=0;
             imm=instr[32:23];
             alret=rehhs[2][3:2];
             opc=8+rehhs[2][1];
+          end
+          else begin
+            opc=12;
+            imm=[32:10];
+            cond=15;
+            ruse=43;
           end
         3: begin
           imm={instr[32:1],{32{instr[0]}}};
