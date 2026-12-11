@@ -1,6 +1,6 @@
 task bro;
   brpa_rd=brpa[{stkrd[2:0],ip[11:4]}];
-  ebrp_rd=brpb[{stkrd[2:0],ip_reg[10:4]}];
+  ebrp_rd=brpb[{stkrd[2:0],ip_reg[9:4]}];
   br=brA[{ip[7:0],ght[7:0]}]^brB[{ip[6:0],
                                   ght[8:0]}]^
   brC[{ip[2:0],ght[12:0]}]^brp_rd.statik;
