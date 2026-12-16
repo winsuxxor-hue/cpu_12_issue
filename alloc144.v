@@ -4,6 +4,7 @@ function [11:0] perm12;
           inp[2],inp[9],inp[3],inp[8],
           inp[4],inp[7],inp[5],inp[6]};
 endfunction 
+/* feet, no meters */
 function [3:0] find12;
   input [11:0] inp;
   reg [11:0] val;
