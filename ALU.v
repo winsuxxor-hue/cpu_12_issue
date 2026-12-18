@@ -61,8 +61,8 @@ task alu;
                               |dataB_logcmov[63:32] &
                               |dataA_logcmov[31:0]);
                              
-        1: resl=~opcode[0] ? dataA_ipx[loopstop[6:2]*4/(4*thinass)] :
-          dataA_ipx[phy[6:0]/(4*thinass)-dataB_logcmov[4:0]*4/(4*thinass)];
+        1: resl=~opcode[0] ? dataA_ipx[loopstop[8:2]*4/(4*thinass+4*~lardass)] :
+          dataA_ipx[phy[8:0]/(4*thinass+4*~lardass)-dataB_logcmov[4:0]*4/(4*thinass)];
         2: resl=opcode[0] | !pasimm[0] ?
           dataA_logcmov|dataB_logcmov :
         {2'b1,5'd8,dataA[12:5]+pasimm[17:9],
@@ -88,8 +88,8 @@ task alu;
           resm=dataA_uns*dataB_uns>>64;
         else 
           resm=passimm[2] ? dataA_sgn/real'(1<<passimm[6:3])
-          : passimm[4] ? passimm[3] ? dataA_ipx[loopstop/(4*thinass)] : passimm[5] ? 
-          dataA_ipx[phy[6:0]/(4*thinass)-(passimm[12:6]&{{2{~thinass}},5'h1f})] :
+          : passimm[4] ? passimm[3] ? dataA_ipx[loopstop/(4*thinass+4*~lardass)] : passimm[5] ? 
+          dataA_ipx[phy[8:0]/(4*thinass+4*~lardass)-(passimm[12:6]&{{2{lardass}},{2{~thinass}},5'h1f})] :
         {
           /* pasimm[8:6]==(to zero,to nearest sans ulp,+1,-1,+.5,-.5, to nearest) */
           pasimm[1] ?
