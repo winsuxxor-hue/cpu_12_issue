@@ -103,8 +103,8 @@ begin
     imm18={cond,flg,rehhs[1],instr[35:23]};
     has_alu=opc[0];
    // flipped=0;
-    if (has_alu && vecinit) imm=imm18*(phy&{6'b111111,!(opc[2:1]==2 && imm18[2])});
-    else if (has_alu && vecmode) imm=imm18*32;
+    if (has_alu && vecinit) imm=imm18*((phy/(4*thinass+4*~lardass))&{6'b111111,!(opc[2:1]==2 && imm18[2])});
+    else if (has_alu && vecmode) imm=imm18*(512/(4*thinass+4*~lardass));
     else imm=imm18;
     postinc=has_alu && ~vecmode;
     opmem={1'b0,has_alu,postinc,1'b1,opc};
@@ -120,8 +120,8 @@ begin
     imm17={rehhs[0],instr[35:23]};
     has_alu=opc[4];
    // flipped=0;
-    if (has_alu && vecinit) imm=imm17*(phy&{6'b111111,!(opc[2:1]==2 && imm18[2])});
-    else if (has_alu && vecmode) imm=imm17*32;
+    if (has_alu && vecinit) imm=imm17*((phy/(4*thinass+4*~lardass))&{6'b111111,!(opc[2:1]==2 && imm18[2])});
+    else if (has_alu && vecmode) imm=imm17*(512/(4*thinass+4*~lardass));
     else imm=imm17;
     postinc=has_alu && ~vecmode;
     ruse=54;
