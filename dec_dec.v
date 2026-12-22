@@ -50,7 +50,8 @@ begin
           if (instr[33]) begin
             rehhs[0]=4;
             if (imm[5:2]==15) begin
-              thunk=1;
+              thunk=imm[5:0];
+              imm[5:0]=0;
             end
           end
           ruse=8*instr[33];
