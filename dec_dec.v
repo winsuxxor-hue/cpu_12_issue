@@ -8,27 +8,28 @@ input en;
 input syscall_thunk;
 input [3:0] storecount;
 reg [1:0] cls;
-reg [3:0][4:0] rehhs;
+reg [3:0][5:0] rehhs;
 //reg flipped;
 reg [3:0] cond;
-reg [3:0] flg;
+reg [2:0] flg;
 reg [4:0] opc;
 reg [8:0] opmem;
 reg [1:0] cls_lsu;
 reg [3:0][11:0] ra;
-reg [3:0][4:0] rax;
-reg [4:0] ruse;
+reg [3:0][6:0] rax;
+reg [8:0] ruse;
+reg domm;
 reg signed [22:0] imm18;
 reg signed [17:0] imm17;
 integer f,a;
 begin
   opmem=128;
   cls=instr[42:41];
-  rehhs=instr[14:0];
+  rehhs[2:0]=instr[17:0];
   //flipped=instr[12];
   cond=cls==0 ? 4'hf : 
-    instr[18:15];
-  flg=instr[22:19];
+  instr[21:18];
+  {dom,flg}=instr[25:22];
   opc=instr[40:36];
   memcmov=0;
   cls_lsu=instr[39:38];
@@ -100,7 +101,7 @@ begin
       endcase
     end
   end else if (cls==0) begin
-    imm18={cond,flg,rehhs[1],instr[35:23]};
+    imm18={cond,flg,rehhs[1],instr[35:26]};
     has_alu=opc[0];
    // flipped=0;
     if (has_alu && vecinit) imm=imm18*((phy/(4*thinass+4*~lardass))&{6'b111111,!(opc[2:1]==2 && imm18[2])});
@@ -117,7 +118,7 @@ begin
         opmem[3:2]=1;
     end
   end else if (cls==1) begin
-    imm17={rehhs[0],instr[35:23]};
+    imm17={rehhs[0],instr[35:26]};
     has_alu=opc[4];
    // flipped=0;
     if (has_alu && vecinit) imm=imm17*((phy/(4*thinass+4*~lardass))&{6'b111111,!(opc[2:1]==2 && imm18[2])});
@@ -127,16 +128,18 @@ begin
     ruse=54;
     opmem={1'b1,has_alu,postinc,1'b1, opc};
   end else if (cls==2 && !instr[35]) begin
-    imm=instr[34:23];
+    imm={rehhs[2],instr[34:26]};
     opc[0]=0;
     ruse=47+64*&opc[4:3];
   end else if (cls==3 || instr[35]) begin
-    imm={rehhs[2],instr[35:23]};
+    imm={rehhs[2],instr[35:26]};
     if (opc[0]]) begin
-      imm=imm[17:1]<<16+{16{imm[0]}};
+      imm={rehhs[1],imm[14:0]}<<12;
+      rehhs[1]=rehhs[0];
     end
     if (cls!=3) begin
-      imm={16'h7fff,rehhs[2],instr[34:23]};
+      imm={17'h7fff,rehhs[1],rehhs[2],instr[34:26],12'b0};
+      rehhs[1]=rehhs[0];
       if (!instr[39:38])
         imm={rehhs[2],instr[34:23],18'b0};
     end
@@ -145,7 +148,7 @@ begin
   end 
   
   for(a==0;a<4;a=a+1) begin
-    rax[a]=rttr[{rehhs[a]}];
+    rax[a]=rttr[{dom,rehhs[a]}];
     //ra[a]=rttr2[{rehhs[a]}];
     for(f=0;f<12;f=f+1) if (rax[a]==
                           rtx[phy][f] &&
@@ -158,7 +161,7 @@ begin
   eng_free[alloc[fu][7:4]][alloc[fu][3:0]]
     <=ruse;
   if (en && ruse[3]) begin
-    rttr[{rehhs[0]}]<=alloc[fu];
+    rttr[{dom,rehhs[0]}]<=alloc[fu];
   end
   if (en)
     foo[f][alloc[7:4]][alloc[3:0]]<=0;
