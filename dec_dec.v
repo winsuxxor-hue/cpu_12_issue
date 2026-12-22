@@ -47,7 +47,12 @@ begin
         end
         1,2: begin
           imm=IP+instr[32:0]*4;
-          if (instr[33]) rehhs[0]=4;
+          if (instr[33]) begin
+            rehhs[0]=4;
+            if (imm[5:2]==15) begin
+              thunk=1;
+            end
+          end
           ruse=8*instr[33];
         end
         3: begin
@@ -79,6 +84,9 @@ begin
           popstk=instr[31];
           swpstk=instr[30];
           cond=15;
+          if (|instr[31:30] && imm[5:2]==15) begin
+            thunk=0;
+          end
         end
         2: if (!rehhs[2][0]) begin
             immff=0;
@@ -149,6 +157,7 @@ begin
   
   for(a==0;a<4;a=a+1) begin
     rax[a]=rttr[{dom,rehhs[a]}];
+    if (rax[a]==0) rax[a]==thunk;
     //ra[a]=rttr2[{rehhs[a]}];
     for(f=0;f<12;f=f+1) if (rax[a]==
                           rtx[phy][f] &&
