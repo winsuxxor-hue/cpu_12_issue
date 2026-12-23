@@ -115,7 +115,12 @@ task alu;
     res=resm;
   `endif
   if (~true2) res=els;
-  resflg={bnd(dataA_logcmov,dataB_logcmov,
+  c32=dataA_sub[32]^dataB_sub[32]^res[32];
+  sx32=dataA_sub[31]^dataB_sub[31]^c32;
+  if (op[4:0]==4 && pasimm[1])
+    resflg={1'b0,c32,s32,res[31],|res[31:0],
+          ^res[7:0]};
+  else resflg={bnd(dataA_logcmov,dataB_logcmov,
               res),res[65:63],|res[63:0],
           ^res[7:0]};
   if (~true2) resflg=flgC;
