@@ -78,10 +78,14 @@ static task cache;
         rdtag_reg[phy][fu].wr &&
         rdtag_reg[phy][fu].addr==
         lsass[phi][fu][ldi+16].addr[42:6]) begin
-      wdata[phi][fu]<=lsass[phi][ldi+19].data<<(lsass[phi][ldi+19].addr[2:0]*8);
-      bytes[phi][fu]<=lsass[phi][ldi+19].bytes;
-      whit[phi][fu]<=lsass[phi][ldi+19].en;
+      wdata[phi][fu]<=lsass[phi][ldi+16].data<<(lsass[phi][ldi+19].addr[2:0]*8);
+      bytes[phi][fu]<=lsass[phi][ldi+16].bytes;
+      whit[phi][fu]<=lsass[phi][ldi+16].en;
     end
+      if (&lsass[phi][ldi+16][42:21] && phi[7:1]==0) begin
+        ifu_indirtlb[eng_addr_reg[20:3]]<=
+          lsass[phi][ldi+16].data;
+      end 
       bytes2[phi][fu]<=bytes[phi][fu];
       bytes3[phi][fu]<=bytes2[phi][fu];
       bytes4[phi][fu]<=bytes3[phi][fu];
